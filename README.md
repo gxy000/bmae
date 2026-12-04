@@ -7,6 +7,10 @@ workflows and launch examples. The evaluation launchers are in
 [INFERENCE.md](INFERENCE.md), with a reference launcher at
 `draft/inference_scripts/infer_neuriteseg.sh`.
 
+Dataset-specific runs with two-SSD staging and filesystem archives are in
+[draft/experiments](draft/experiments/README.md), including separate scripts for
+the XG08 left 488, 561, and 640 channels.
+
 New lab members can start with [REPO_GUIDE.html](REPO_GUIDE.html), a standalone
 HTML introduction to the code structure, data, and first experiments.
 
