@@ -84,7 +84,7 @@
   </header>
   <nav aria-label="Guide sections">
     <a href="#overview">Overview</a><a href="#code">Code map</a><a href="#data">Data &amp; checkpoints</a>
-    <a href="#setup">Environment</a><a href="#experiments">Launcher examples</a>
+    <a href="#setup">Environment</a><a href="#experiments">Launcher examples</a><a href="#inference">Inference</a>
   </nav>
   <article>
     <section id="overview">
@@ -257,6 +257,22 @@ command -v blockfs-rebase</code></pre>
         datasets, <a href="TRAINING.md">TRAINING.md</a> for direct commands, and
         <a href="CLEANUP.md">CLEANUP.md</a> for supported code and review history.
         This guide contains its own styles and can be opened offline or printed to PDF.</p>
+    </section>
+    <section id="inference">
+      <h2>6. Whole-brain neurite inference</h2>
+      <p>The restored runner is <code>inference/inference_axonseg_hmonly_whole_brain.py</code>.
+        It accepts a single-channel precomputed volume or 3D TIFF and exports neurite probability
+        heatmaps using the same <code>models_mae_axon_hm_multidata.py</code> checkpoint as training
+        and evaluation. The historical <code>hmonly</code> filename refers to its heatmap output.</p>
+      <p>Read <code>draft/inference_scripts/infer_neuriteseg.sh</code> as a reference example and
+        adapt the image, checkpoint, GPU, and output settings to your own data. The runner supports
+        tiled single/multiple-GPU inference, resume logs, projection previews, and TIFF/Imaris
+        exports. Patch dimensions use Z Y X order, and inference overlap is context on each side.</p>
+      <pre><code>python -m inference.inference_axonseg_hmonly_whole_brain --help</code></pre>
+      <p>Use <code>--mode zstack</code> to assemble saved chunks into TIFF slices, or
+        <code>--mode ims</code> for an Imaris file. The <code>h5py</code> export dependency is included
+        in the requirements. Detailed commands, resume instructions, and output formats are in
+        <a href="INFERENCE.md">INFERENCE.md</a>.</p>
     </section>
   </article>
   <footer>Brain MAE · Lab onboarding guide · Prepared 20 November 2026 · Based on the retained training and evaluation code</footer>

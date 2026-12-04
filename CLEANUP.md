@@ -1,4 +1,23 @@
-# Supported training and evaluation code
+# Supported training, evaluation, and inference code
+
+## Neurite inference recovery (2026-12-04)
+
+The original `inference/inference_axonseg_hmonly_whole_brain.py` is restored for
+the retained `models_mae_axon_hm_multidata.py` architecture. It supports tiled
+heatmap inference, single/multiple GPUs, resume logs, z-stack/Imaris exports,
+and the original density/export modes. See [INFERENCE.md](INFERENCE.md) and
+`draft/inference_scripts/infer_neuriteseg.sh`.
+
+The unused heatmap-only architecture, older runner variants, and 28 unreachable
+metric/visualization helpers remain excluded. Model selection now follows the
+requested architecture, and saved chunks are explicitly grayscale TIFFs.
+The `h5py` dependency for Imaris export is included. Training/model code and
+data manifests are unchanged. All 23 CPU regression tests pass; production
+volumes/checkpoints and multi-GPU execution have not been run during recovery.
+Source recovery and integrity records are in
+`../brain-mae-cleanup-audit/inference-20261204-szv3w1xw/`.
+
+## Earlier cleanup and repository review
 
 The shared copy retains two downstream models:
 
@@ -39,9 +58,9 @@ repository. Current dataset filenames and shared locations are in
 
 The repository review removed the two remaining unused runtime modules:
 `util/axon_seg_datasets_hmonly_multidata.py` and
-`util/cell_detection_datasets_cn_hm_offset_sampling.py`. All 28 remaining runtime
-Python files are reachable from the seven supported training/evaluation entry
-points. The two Python files under `tests/` remain for verification.
+`util/cell_detection_datasets_cn_hm_offset_sampling.py`. At that review, all 28 runtime
+Python files were reachable from the seven supported training/evaluation entry
+points. The two Python files then under `tests/` were retained for verification.
 
 The review also fixed model defaults that referred to removed architectures,
 multidata pretraining's list defaults and crop-shape selection, and launchers
@@ -51,7 +70,7 @@ the deleted heatmap-only model and obsolete dataset debug programs were removed.
 Model definitions and training engines are unchanged, including the original
 cell offset-loss broadcasting. All ten retained annotation files are unchanged.
 
-There are five training launchers and five evaluation launchers. Their twelve
+That review checked five training launchers and five evaluation launchers. Their twelve
 emitted commands parse with the retained entry points, models, and shared paths
 when invoked from outside the repository. All Bash scripts pass syntax checks,
 and the training/evaluation code passes 20 CPU regression tests. Python static

@@ -1,9 +1,11 @@
-# Brain MAE training and evaluation
+# Brain MAE training, evaluation, and inference
 
 This directory supports pretraining, finetuning, and evaluation for cell
 detection and axon models. See [TRAINING.md](TRAINING.md) for the retained training
 workflows and launch examples. The evaluation launchers are in
-`draft/eval_scripts`.
+`draft/eval_scripts`. Whole-brain neurite inference is described in
+[INFERENCE.md](INFERENCE.md), with a reference launcher at
+`draft/inference_scripts/infer_neuriteseg.sh`.
 
 New lab members can start with [REPO_GUIDE.html](REPO_GUIDE.html), a standalone
 HTML introduction to the code structure, data, and first experiments.
@@ -12,6 +14,7 @@ HTML introduction to the code structure, data, and first experiments.
 | --- | --- | --- |
 | `eval_celldet_egfp_4x*.sh` | `test_evaluate_cn_wholev.py` | `models_mae_cn_hm_offset.py` |
 | `eval_axon_4x.sh`, `eval_seg_net_*.sh` | `test_axonseg_multidata_wholev.py` | `models_mae_axon_hm_multidata.py` |
+| `infer_neuriteseg.sh` | `inference/inference_axonseg_hmonly_whole_brain.py` | `models_mae_axon_hm_multidata.py` |
 
 Supported downstream models are defined by these two evaluators. Cell detection
 uses only `models_mae_cn_hm_offset.py`. The axon evaluator uses the retained heatmap/instance model.
@@ -111,7 +114,7 @@ assume weights will be placed under the shared output directory, including
 Dataset coordinates, model settings, checkpoint basenames and experiment
 subdirectories are retained. The dataset copy has not been executed here.
 
-Run the synthetic CPU training and evaluation checks without loading production
+Run the synthetic CPU training, evaluation, and inference checks without loading production
 datasets or checkpoints:
 
 ```bash

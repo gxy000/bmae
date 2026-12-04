@@ -12,6 +12,7 @@ opencv-python-headless==4.5.4.58
 matplotlib==3.5.3
 imageio==2.9.0
 tifffile==2021.3.31
+h5py==3.1.0
 imagecodecs==2021.11.20
 Pillow==8.1.2
 morphio==3.3.6
