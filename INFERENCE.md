@@ -34,10 +34,11 @@ Environment variables can override `DATA_PATH`, `CHECKPOINT`, `OUT_DIR`,
 `CUDA_VISIBLE_DEVICES`, and `NPROC_PER_NODE`.
 
 Real XG08 multichannel runs are under [draft/experiments](draft/experiments/README.md),
-with separate 488/561/640 launchers. They stage data and intermediate outputs
-across `/data` and `/mnt/ssd4T_202609`, archive each result on the shared
-filesystem, and free the corresponding local intermediate before the next
-space-intensive stage. Existing filesystem precomputed inputs can be reused.
+with separate 488/561/640 launchers. Each is a direct sequence of copy, inference,
+conversion, and cleanup commands using `/data` and `/mnt/ssd4T_202609`.
+Results are copied to the shared filesystem before local cleanup.
+For existing filesystem precomputed inputs, use the commented copy-and-rebase
+alternative in place of raw TIFF preparation.
 
 A direct single-GPU invocation, with paths replaced for your experiment:
 

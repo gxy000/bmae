@@ -275,8 +275,9 @@ command -v blockfs-rebase</code></pre>
         <a href="INFERENCE.md">INFERENCE.md</a>.</p>
       <p>Real multichannel experiments are documented in
         <a href="draft/experiments/README.md">draft/experiments</a>. The XG08 left dataset has
-        separate 488, 561, and 640 Bash launchers that stage work across two SSDs, archive results
-        on the shared filesystem, and free local intermediates between stages.</p>
+        separate 488, 561, and 640 Bash launchers with direct, commented commands to copy data,
+        run inference across two SSDs, save results on the shared filesystem, and clean up
+        local intermediates. Use the commented alternative when raw precomputed data already exists.</p>
     </section>
   </article>
   <footer>Brain MAE · Lab onboarding guide · Prepared 20 November 2026 · Based on the retained training and evaluation code</footer>
