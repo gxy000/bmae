@@ -7,7 +7,7 @@ SAMPLE="20260923_16_45_40_xg_08_left_001_Destripe_DONE"
 DATASET_ROOT="/media/hddshare/general/Lorenzo/XG/multichannel/$SAMPLE"
 SSD1="/data/mae_brain/experiments/$SAMPLE/pretrain0129_hm015_min300/$CHANNEL"
 SSD2="/mnt/ssd4T_202609/mae_brain/experiments/$SAMPLE/pretrain0129_hm015_min300/$CHANNEL"
-FS_OUT="/media/hddshare/general/mae_brain/brain-mae/experiments/$SAMPLE/pretrain0129_hm015_min300/$CHANNEL"
+FS_OUT="/media/hddshare/general/gxy/data/bmae/axon/9x_multi/$SAMPLE/pretrain0129_hm015_min300/$CHANNEL"
 CKPT_FILE="/media/hddshare/general/mae_brain/brain-mae/output_dir/axon_hm/brainmae-vitb-pretrain_32x256_patch16_w_dataset_token_ALL0_instanceMULTI_overlayvol1_rfg4096_Segments_SegNetData0129_2e4_ep400_20260129/checkpoint-399.pth"
 MODEL_NAME="axonseg_hm_dense_SegNetData0129_2e4_ep400_20260129"
 

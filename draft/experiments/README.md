@@ -36,7 +36,7 @@ If raw precomputed already exists on the filesystem, comment out step 1
 copy-and-rebase alternative. Edit that source path as needed.
 
 Results are saved under
-`/media/hddshare/general/mae_brain/brain-mae/experiments/<sample>/pretrain0129_hm015_min300/<channel>/`:
+`/media/hddshare/general/gxy/data/bmae/axon/9x_multi/<sample>/pretrain0129_hm015_min300/<channel>/`:
 `raw_precomputed/` and `prediction_by_25xmodel/`, including heatmaps, logs,
 `zstack_u16/`, and `zstack_u16_pretif/`.
 
